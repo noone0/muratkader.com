@@ -1,16 +1,26 @@
 export const locales = ["tr", "en", "ru", "de"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
+export const siteUrl = "https://muratkader.com";
+
+export const ogLocales: Record<Locale, string> = {
+  tr: "tr_TR",
+  en: "en_US",
+  ru: "ru_RU",
+  de: "de_DE",
+};
 
 export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 export const links = {
+  path: "https://path.com.tr",
   linkedin: "https://www.linkedin.com/in/mrtkader",
   brandyourself: "https://muratkader.brandyourself.com",
 };
 
 type TimelineItem = { year: string; org: string; text: string };
+type Certificate = { name: string; issuer: string; date?: string; id?: string };
 
 export type Dictionary = {
   metaTitle: string;
@@ -25,6 +35,8 @@ export type Dictionary = {
   expertise: string[];
   careerTitle: string;
   timeline: TimelineItem[];
+  certificatesTitle: string;
+  certificates: Certificate[];
   contactTitle: string;
   contactText: string;
   otherProfile: string;
@@ -38,11 +50,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     photoAlt: "Portrait of Murat Kader",
     languageLabel: "Language",
     role: "Co-Founder at Path Software & Product House",
-    highlights: [
-      "6 startups from scratch",
-      "Startup accelerator",
-      "Freediver",
-    ],
+    highlights: ["6 startups from scratch", "Startup accelerator", "Freediver"],
     aboutTitle: "About",
     about: [
       "I was born in Istanbul in 1984 and graduated from Marmara University's Tourism and Hotel Management department. Information technology started as a hobby and became my profession in 2003.",
@@ -98,6 +106,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         text: "First step into a professional career in IT.",
       },
     ],
+    certificatesTitle: "Certifications",
+    certificates: [
+      {
+        name: "Certified Ethical Hacker (CEH)",
+        issuer: "EC-Council",
+        date: "October 2014",
+        id: "Credential ID 1911100",
+      },
+      { name: "Red Hat Certified System Administrator", issuer: "Red Hat" },
+      { name: "Professional Scrum Master", issuer: "Scrum.org" },
+      { name: "SSI Freediver Level 2", issuer: "SSI", date: "May 2014" },
+      { name: "SSI Freediver Level 1", issuer: "SSI", date: "August 2012" },
+      { name: "AIDA 2 Freediver", issuer: "AIDA" },
+      {
+        name: "Amateur Seaman's Certificate (ADB)",
+        issuer: "Amatör Denizcilik Federasyonu",
+        date: "June 2016",
+      },
+    ],
     contactTitle: "Contact",
     contactText: "The best way to reach me is LinkedIn.",
     otherProfile: "BrandYourself profile",
@@ -110,7 +137,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
     photoAlt: "Murat Kader portresi",
     languageLabel: "Dil",
     role: "Path Software & Product House Kurucu Ortağı",
-    highlights: ["Sıfırdan 6 girişim", "Girişim hızlandırıcı", "Serbest dalışçı"],
+    highlights: [
+      "Sıfırdan 6 girişim",
+      "Girişim hızlandırıcı",
+      "Serbest dalışçı",
+    ],
     aboutTitle: "Hakkımda",
     about: [
       "1984 yılında İstanbul'da doğdum. Marmara Üniversitesi Turizm ve Otelcilik Bölümü'nden mezun oldum. Önceleri hobi olarak ilgilendiğim bilgi teknolojileri, 2003 yılında mesleğim oldu.",
@@ -164,6 +195,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         year: "2003",
         org: "Adex",
         text: "Bilgi teknolojilerinde ilk mesleki adım.",
+      },
+    ],
+    certificatesTitle: "Sertifikalar",
+    certificates: [
+      {
+        name: "Certified Ethical Hacker (CEH)",
+        issuer: "EC-Council",
+        date: "Ekim 2014",
+        id: "Sertifika No 1911100",
+      },
+      { name: "Red Hat Certified System Administrator", issuer: "Red Hat" },
+      { name: "Professional Scrum Master", issuer: "Scrum.org" },
+      { name: "SSI Freediver Level 2", issuer: "SSI", date: "Mayıs 2014" },
+      { name: "SSI Freediver Level 1", issuer: "SSI", date: "Ağustos 2012" },
+      { name: "AIDA 2 Freediver", issuer: "AIDA" },
+      {
+        name: "ADB Amatör Denizci Belgesi",
+        issuer: "Amatör Denizcilik Federasyonu",
+        date: "Haziran 2016",
       },
     ],
     contactTitle: "İletişim",
@@ -232,6 +282,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         year: "2003",
         org: "Adex",
         text: "Первый шаг в профессиональной карьере в ИТ.",
+      },
+    ],
+    certificatesTitle: "Сертификаты",
+    certificates: [
+      {
+        name: "Certified Ethical Hacker (CEH)",
+        issuer: "EC-Council",
+        date: "Октябрь 2014",
+        id: "ID сертификата 1911100",
+      },
+      { name: "Red Hat Certified System Administrator", issuer: "Red Hat" },
+      { name: "Professional Scrum Master", issuer: "Scrum.org" },
+      { name: "SSI Freediver Level 2", issuer: "SSI", date: "Май 2014" },
+      { name: "SSI Freediver Level 1", issuer: "SSI", date: "Август 2012" },
+      { name: "AIDA 2 Freediver", issuer: "AIDA" },
+      {
+        name: "Удостоверение яхтсмена-любителя (ADB)",
+        issuer: "Amatör Denizcilik Federasyonu",
+        date: "Июнь 2016",
       },
     ],
     contactTitle: "Контакты",
@@ -304,6 +373,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
         year: "2003",
         org: "Adex",
         text: "Erster Schritt in die berufliche IT-Laufbahn.",
+      },
+    ],
+    certificatesTitle: "Zertifikate",
+    certificates: [
+      {
+        name: "Certified Ethical Hacker (CEH)",
+        issuer: "EC-Council",
+        date: "Oktober 2014",
+        id: "Zertifikats-ID 1911100",
+      },
+      { name: "Red Hat Certified System Administrator", issuer: "Red Hat" },
+      { name: "Professional Scrum Master", issuer: "Scrum.org" },
+      { name: "SSI Freediver Level 2", issuer: "SSI", date: "Mai 2014" },
+      { name: "SSI Freediver Level 1", issuer: "SSI", date: "August 2012" },
+      { name: "AIDA 2 Freediver", issuer: "AIDA" },
+      {
+        name: "Amateur-Seemannsschein (ADB)",
+        issuer: "Amatör Denizcilik Federasyonu",
+        date: "Juni 2016",
       },
     ],
     contactTitle: "Kontakt",

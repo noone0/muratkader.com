@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
-import { dictionaries, hasLocale, locales } from "./content";
+import {
+  defaultLocale,
+  dictionaries,
+  hasLocale,
+  locales,
+  ogLocales,
+  siteUrl,
+} from "./content";
 import "../globals.css";
 
 const inter = Inter({
@@ -26,20 +33,51 @@ export async function generateMetadata({
   const dict = dictionaries[lang];
 
   return {
-    metadataBase: new URL("https://muratkader.com"),
+    metadataBase: new URL(siteUrl),
     title: dict.metaTitle,
     description: dict.metaDescription,
+    applicationName: "Murat Kader",
+    authors: [{ name: "Murat Kader", url: siteUrl }],
+    creator: "Murat Kader",
+    keywords: ["Murat Kader", "Path", ...dict.expertise],
     alternates: {
       canonical: `/${lang}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+        "x-default": `/${defaultLocale}`,
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { "max-image-preview": "large", "max-snippet": -1 },
     },
     openGraph: {
       title: dict.metaTitle,
       description: dict.metaDescription,
       url: `/${lang}`,
+      siteName: "Murat Kader",
       type: "profile",
-      locale: lang,
-      images: [{ url: "/murat-kader.jpg", width: 800, height: 800 }],
+      firstName: "Murat",
+      lastName: "Kader",
+      locale: ogLocales[lang],
+      alternateLocale: locales
+        .filter((l) => l !== lang)
+        .map((l) => ogLocales[l]),
+      images: [
+        {
+          url: "/murat-kader.jpg",
+          width: 800,
+          height: 800,
+          alt: dict.photoAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary",
+      title: dict.metaTitle,
+      description: dict.metaDescription,
+      images: ["/murat-kader.jpg"],
     },
   };
 }

@@ -87,6 +87,175 @@
   }
 }
 
+/* ── Background: swimming fish ───────────────────────────────────── */
+
+.fish {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.swim,
+.swimReverse {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: var(--s);
+  opacity: var(--o);
+  animation: swim var(--d) linear var(--delay) infinite;
+}
+
+.swimReverse {
+  animation-direction: reverse;
+}
+
+.fish svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: #a5efe9;
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+
+.swimReverse svg {
+  scale: -1 1;
+}
+
+.tail {
+  transform-origin: 12px 16px;
+  animation: wiggle 0.55s ease-in-out infinite alternate;
+}
+
+.eye {
+  fill: #04202b;
+}
+
+@keyframes swim {
+  from {
+    transform: translate3d(-20vw, 0, 0);
+  }
+  to {
+    transform: translate3d(110vw, 0, 0);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(7px) rotate(2deg);
+  }
+}
+
+@keyframes wiggle {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+/* ── Background: freediver patrolling with a speargun ────────────── */
+
+.diverLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Crosses the screen, turns around off-screen, and returns at another depth. */
+.diver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 17vw, 210px);
+  opacity: 0.62;
+  animation: patrol 44s linear infinite;
+}
+
+.diver svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: #b9f2ec;
+  animation:
+    diverFlip 44s linear infinite,
+    glide 4.2s ease-in-out infinite alternate;
+}
+
+.gun,
+.spearTip {
+  fill: #5ae1d7;
+}
+
+.mask {
+  fill: #04202b;
+}
+
+.legA,
+.legB {
+  transform-origin: 74px 30px;
+  animation: kick 0.9s ease-in-out infinite alternate;
+}
+
+.legB {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes patrol {
+  0% {
+    transform: translate3d(-30vw, 24vh, 0);
+  }
+  46% {
+    transform: translate3d(108vw, 58vh, 0);
+  }
+  50% {
+    transform: translate3d(108vw, 72vh, 0);
+  }
+  96% {
+    transform: translate3d(-30vw, 40vh, 0);
+  }
+  100% {
+    transform: translate3d(-30vw, 24vh, 0);
+  }
+}
+
+/* Mirrors the diver while off-screen so the turn is never visible. */
+@keyframes diverFlip {
+  0%,
+  47.9% {
+    scale: 1 1;
+  }
+  48%,
+  97.9% {
+    scale: -1 1;
+  }
+  98%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(9px) rotate(4deg);
+  }
+}
+
+@keyframes kick {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
 /* ── Depth gauge ─────────────────────────────────────────────────── */
 
 .gauge {
@@ -499,6 +668,50 @@
   color: var(--muted);
 }
 
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+
+.certs li {
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4),
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.certs li:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px -14px rgba(90, 225, 215, 0.7);
+}
+
+.certs h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.certs p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.certs .certMeta {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -687,6 +900,8 @@
   }
 
   .bubbles,
+  .fish,
+  .diverLayer,
   .ripple,
   .scrollCue {
     display: none;
