@@ -1,5 +1,7 @@
 import { dictionaries, links, locales, siteUrl } from "../[lang]/content";
 
+export const dynamic = "force-static";
+
 // Plain-text summary of the site for AI assistants (llmstxt.org), built from the English content.
 export function GET() {
   const t = dictionaries.en;
