@@ -712,6 +712,22 @@
   color: var(--accent);
 }
 
+.faq {
+  display: grid;
+  gap: 22px;
+}
+
+.faq h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.faq p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

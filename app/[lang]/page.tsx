@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import {
   dictionaries,
   hasLocale,
+  lastUpdated,
   links,
   locales,
+  published,
   siteUrl,
 } from "./content";
 import { Effects } from "./effects";
@@ -52,31 +54,61 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const t = dictionaries[lang];
 
+  const personId = `${siteUrl}/#person`;
+  const pathId = `${siteUrl}/#path`;
+  const pageUrl = `${siteUrl}/${lang}`;
+
   const person = {
     "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    name: "Murat Kader",
+    "@id": personId,
+    name: NAME,
+    givenName: "Murat",
+    familyName: "Kader",
     url: siteUrl,
-    image: `${siteUrl}/murat-kader.jpg`,
+    image: {
+      "@type": "ImageObject",
+      "@id": `${siteUrl}/#photo`,
+      url: `${siteUrl}/murat-kader.jpg`,
+      width: 800,
+      height: 800,
+      caption: t.photoAlt,
+    },
     description: t.metaDescription,
     jobTitle: t.role,
-    worksFor: {
-      "@type": "Organization",
-      name: "PATH Product and Software House",
-      url: links.path,
+    worksFor: { "@id": pathId },
+    birthDate: "1984",
+    birthPlace: {
+      "@type": "Place",
+      name: "Istanbul",
+      address: { "@type": "PostalAddress", addressCountry: "TR" },
     },
-    birthPlace: { "@type": "Place", name: "Istanbul" },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Marmara University",
-    },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Marmara University" },
+      {
+        "@type": "Organization",
+        name: "limango",
+        parentOrganization: { "@type": "Organization", name: "Otto Group" },
+      },
+      { "@type": "Organization", name: "Microsoft" },
+    ],
     knowsAbout: t.expertise,
     hasCredential: t.certificates.map((item) => ({
       "@type": "EducationalOccupationalCredential",
       name: item.name,
       recognizedBy: { "@type": "Organization", name: item.issuer },
     })),
+    mainEntityOfPage: { "@id": `${pageUrl}#profile` },
     sameAs: [links.linkedin, links.brandyourself],
+  };
+
+  const path = {
+    "@type": "Organization",
+    "@id": pathId,
+    name: "PATH",
+    alternateName: "Path Software & Product House",
+    legalName: "PATH İnternet Çözüm Hizmetleri A.Ş.",
+    url: links.path,
+    founder: { "@id": personId },
   };
 
   const jsonLd = {
@@ -88,19 +120,36 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         url: siteUrl,
         name: "Murat Kader",
         inLanguage: locales,
-        publisher: { "@id": person["@id"] },
+        publisher: { "@id": personId },
       },
       {
         "@type": "ProfilePage",
-        "@id": `${siteUrl}/${lang}#profile`,
-        url: `${siteUrl}/${lang}`,
+        "@id": `${pageUrl}#profile`,
+        url: pageUrl,
         name: t.metaTitle,
         description: t.metaDescription,
         inLanguage: lang,
+        dateCreated: published,
+        dateModified: lastUpdated,
         isPartOf: { "@id": `${siteUrl}/#website` },
-        mainEntity: { "@id": person["@id"] },
+        primaryImageOfPage: { "@id": `${siteUrl}/#photo` },
+        mainEntity: { "@id": personId },
+        hasPart: { "@id": `${pageUrl}#faq` },
       },
       person,
+      path,
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        url: pageUrl,
+        inLanguage: lang,
+        about: { "@id": personId },
+        mainEntity: t.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
     ],
   };
 
@@ -285,6 +334,18 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           </section>
 
           <section className={styles.section} data-reveal>
+            <h2>{t.faqTitle}</h2>
+            <div className={`${styles.faq} ${styles.stagger}`}>
+              {t.faq.map((item, i) => (
+                <div key={item.q} style={index(i)}>
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.section} data-reveal>
             <h2>{t.contactTitle}</h2>
             <p>{t.contactText}</p>
             <div className={styles.actions}>
@@ -308,7 +369,15 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           </section>
         </main>
 
-        <footer className={styles.footer}>© Murat Kader</footer>
+        <footer className={styles.footer}>
+          © Murat Kader ·{" "}
+          <time dateTime={lastUpdated}>
+            {new Intl.DateTimeFormat(lang, {
+              dateStyle: "long",
+              timeZone: "UTC",
+            }).format(new Date(lastUpdated))}
+          </time>
+        </footer>
       </div>
     </div>
   );

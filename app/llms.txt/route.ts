@@ -1,4 +1,10 @@
-import { dictionaries, links, locales, siteUrl } from "../[lang]/content";
+import {
+  dictionaries,
+  lastUpdated,
+  links,
+  locales,
+  siteUrl,
+} from "../[lang]/content";
 
 export const dynamic = "force-static";
 
@@ -11,7 +17,12 @@ export function GET() {
     "",
     `> ${t.metaDescription}`,
     "",
-    "## About",
+    `Official personal website of Murat Kader: ${siteUrl}. Last updated ${lastUpdated}.`,
+    "",
+    "## Quick facts",
+    "",
+    ...t.faq.flatMap((item) => [`### ${item.q}`, "", item.a, ""]),
+    "## About (in his own words)",
     "",
     ...t.about.flatMap((paragraph) => [paragraph, ""]),
     "## Expertise",
@@ -39,6 +50,7 @@ export function GET() {
     "",
     `- [LinkedIn](${links.linkedin})`,
     `- [BrandYourself](${links.brandyourself})`,
+    `- [PATH](${links.path}): the company he co-founded`,
     "",
   ].join("\n");
 

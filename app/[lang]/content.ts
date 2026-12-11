@@ -3,6 +3,11 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const siteUrl = "https://muratkader.com";
 
+// ISO dates for sitemap lastmod and schema.org dateCreated / dateModified.
+// Bump lastUpdated whenever the content below changes.
+export const published = "2026-12-08";
+export const lastUpdated = "2026-12-11";
+
 export const ogLocales: Record<Locale, string> = {
   tr: "tr_TR",
   en: "en_US",
@@ -21,6 +26,7 @@ export const links = {
 
 type TimelineItem = { year: string; org: string; text: string };
 type Certificate = { name: string; issuer: string; date?: string; id?: string };
+type Faq = { q: string; a: string };
 
 export type Dictionary = {
   metaTitle: string;
@@ -37,6 +43,8 @@ export type Dictionary = {
   timeline: TimelineItem[];
   certificatesTitle: string;
   certificates: Certificate[];
+  faqTitle: string;
+  faq: Faq[];
   contactTitle: string;
   contactText: string;
   otherProfile: string;
@@ -123,6 +131,33 @@ export const dictionaries: Record<Locale, Dictionary> = {
         name: "Amateur Seaman's Certificate (ADB)",
         issuer: "Amatör Denizcilik Federasyonu",
         date: "June 2016",
+      },
+    ],
+    faqTitle: "Quick facts",
+    faq: [
+      {
+        q: "Who is Murat Kader?",
+        a: "Murat Kader is a software entrepreneur and consultant born in Istanbul in 1984. He is the co-founder of Path Software & Product House and has worked in information technology since 2003.",
+      },
+      {
+        q: "What does Murat Kader do today?",
+        a: "Murat Kader builds software and products at Path, the company he co-founded, and advises companies as a senior software and e-commerce consultant. He has built six startups from scratch and works as a startup accelerator.",
+      },
+      {
+        q: "Where did Murat Kader work before Path?",
+        a: "He was a software developer at limango, the Otto Group company that introduced private shopping to Turkey, where he was also responsible for the AraBulVar marketplace and the OGLI e-Solutions logistics platform. Before that he worked in online marketing at Microsoft, in multimedia development at e-Store and Vision DMR, and as IT department chief at Portakal Bilişim.",
+      },
+      {
+        q: "What is Murat Kader's expertise?",
+        a: "Large-scale systems, logistics operations, e-commerce payment systems, cache architectures, MySQL database systems, PHP development and Linux.",
+      },
+      {
+        q: "Which certifications does Murat Kader hold?",
+        a: "Certified Ethical Hacker (CEH) from EC-Council, Red Hat Certified System Administrator and Professional Scrum Master. As a freediver he holds SSI Freediver Level 2 and AIDA 2 certifications, and he also has an amateur seaman's certificate.",
+      },
+      {
+        q: "How can I contact Murat Kader?",
+        a: "The best way to reach Murat Kader is LinkedIn: linkedin.com/in/mrtkader.",
       },
     ],
     contactTitle: "Contact",
@@ -216,6 +251,33 @@ export const dictionaries: Record<Locale, Dictionary> = {
         date: "Haziran 2016",
       },
     ],
+    faqTitle: "Kısaca",
+    faq: [
+      {
+        q: "Murat Kader kimdir?",
+        a: "Murat Kader, 1984 yılında İstanbul'da doğmuş bir yazılım girişimcisi ve danışmanıdır. Path Software & Product House'un kurucu ortağıdır ve 2003 yılından beri bilgi teknolojileri alanında çalışmaktadır.",
+      },
+      {
+        q: "Murat Kader bugün ne yapıyor?",
+        a: "Murat Kader, kurucu ortağı olduğu Path'te yazılım ve ürün geliştiriyor, şirketlere kıdemli yazılım ve e-ticaret danışmanlığı veriyor. Sıfırdan altı girişim kurdu ve girişim hızlandırıcı olarak çalışıyor.",
+      },
+      {
+        q: "Murat Kader Path'ten önce nerede çalıştı?",
+        a: "Türkiye'ye özel alışverişi tanıtan Otto Group şirketi limango'da yazılım geliştirici olarak çalıştı; burada pazaryeri projesi AraBulVar'ın ve lojistik altyapı platformu OGLI e-Solutions'ın sorumluluğunu da yürüttü. Öncesinde Microsoft'ta online pazarlama, e-Store ve Vision DMR'da multimedya geliştirme alanlarında çalıştı, Portakal Bilişim'de IT departmanı şefliği yaptı.",
+      },
+      {
+        q: "Murat Kader'in uzmanlık alanları neler?",
+        a: "Büyük ölçekli sistemler, lojistik operasyonları, e-ticaret ödeme sistemleri, cache yapıları, MySQL veritabanı sistemleri, PHP geliştirme ve Linux.",
+      },
+      {
+        q: "Murat Kader hangi sertifikalara sahip?",
+        a: "EC-Council Certified Ethical Hacker (CEH), Red Hat Certified System Administrator ve Professional Scrum Master. Serbest dalışçı olarak SSI Freediver Level 2 ve AIDA 2 sertifikalarına, ayrıca ADB Amatör Denizci Belgesi'ne sahip.",
+      },
+      {
+        q: "Murat Kader'e nasıl ulaşabilirim?",
+        a: "Murat Kader'e ulaşmanın en iyi yolu LinkedIn: linkedin.com/in/mrtkader.",
+      },
+    ],
     contactTitle: "İletişim",
     contactText: "Bana ulaşmanın en iyi yolu LinkedIn.",
     otherProfile: "BrandYourself profili",
@@ -301,6 +363,33 @@ export const dictionaries: Record<Locale, Dictionary> = {
         name: "Удостоверение яхтсмена-любителя (ADB)",
         issuer: "Amatör Denizcilik Federasyonu",
         date: "Июнь 2016",
+      },
+    ],
+    faqTitle: "Коротко",
+    faq: [
+      {
+        q: "Кто такой Мурат Кадер?",
+        a: "Мурат Кадер — предприниматель и консультант в сфере разработки программного обеспечения, родился в Стамбуле в 1984 году. Он сооснователь Path Software & Product House и работает в сфере информационных технологий с 2003 года.",
+      },
+      {
+        q: "Чем Мурат Кадер занимается сегодня?",
+        a: "Мурат Кадер создаёт программное обеспечение и продукты в Path, сооснователем которой он является, и консультирует компании как старший консультант по разработке и электронной коммерции. Он создал с нуля шесть стартапов и работает как стартап-акселератор.",
+      },
+      {
+        q: "Где Мурат Кадер работал до Path?",
+        a: "Он был разработчиком программного обеспечения в limango — компании Otto Group, которая познакомила Турцию с закрытыми распродажами, — и отвечал там за маркетплейс AraBulVar и логистическую платформу OGLI e-Solutions. До этого он занимался онлайн-маркетингом в Microsoft, мультимедийной разработкой в e-Store и Vision DMR и руководил ИТ-отделом в Portakal Bilişim.",
+      },
+      {
+        q: "В чём экспертиза Мурата Кадера?",
+        a: "Крупномасштабные системы, логистические операции, платёжные системы для e-commerce, архитектуры кэширования, базы данных MySQL, разработка на PHP и Linux.",
+      },
+      {
+        q: "Какие сертификаты есть у Мурата Кадера?",
+        a: "Certified Ethical Hacker (CEH) от EC-Council, Red Hat Certified System Administrator и Professional Scrum Master. Как фридайвер он имеет сертификаты SSI Freediver Level 2 и AIDA 2, а также удостоверение яхтсмена-любителя.",
+      },
+      {
+        q: "Как связаться с Муратом Кадером?",
+        a: "Лучший способ связаться с Муратом Кадером — LinkedIn: linkedin.com/in/mrtkader.",
       },
     ],
     contactTitle: "Контакты",
@@ -392,6 +481,33 @@ export const dictionaries: Record<Locale, Dictionary> = {
         name: "Amateur-Seemannsschein (ADB)",
         issuer: "Amatör Denizcilik Federasyonu",
         date: "Juni 2016",
+      },
+    ],
+    faqTitle: "Kurz gefasst",
+    faq: [
+      {
+        q: "Wer ist Murat Kader?",
+        a: "Murat Kader ist ein 1984 in Istanbul geborener Softwareunternehmer und Berater. Er ist Mitgründer von Path Software & Product House und arbeitet seit 2003 in der Informationstechnologie.",
+      },
+      {
+        q: "Was macht Murat Kader heute?",
+        a: "Murat Kader entwickelt Software und Produkte bei Path, dem von ihm mitgegründeten Unternehmen, und berät Unternehmen als Senior-Berater für Software und E-Commerce. Er hat sechs Startups von Grund auf aufgebaut und ist als Startup-Accelerator tätig.",
+      },
+      {
+        q: "Wo hat Murat Kader vor Path gearbeitet?",
+        a: "Er war Softwareentwickler bei limango, dem Unternehmen der Otto Group, das Private Shopping in der Türkei bekannt gemacht hat, und war dort auch für den Marktplatz AraBulVar und die Logistikplattform OGLI e-Solutions verantwortlich. Davor arbeitete er im Online-Marketing bei Microsoft, in der Multimedia-Entwicklung bei e-Store und Vision DMR sowie als Leiter der IT-Abteilung bei Portakal Bilişim.",
+      },
+      {
+        q: "Was sind die Fachgebiete von Murat Kader?",
+        a: "Großskalige Systeme, Logistikprozesse, E-Commerce-Zahlungssysteme, Cache-Architekturen, MySQL-Datenbanksysteme, PHP-Entwicklung und Linux.",
+      },
+      {
+        q: "Welche Zertifikate hat Murat Kader?",
+        a: "Certified Ethical Hacker (CEH) des EC-Council, Red Hat Certified System Administrator und Professional Scrum Master. Als Freitaucher besitzt er die Zertifikate SSI Freediver Level 2 und AIDA 2 sowie einen Amateur-Seemannsschein.",
+      },
+      {
+        q: "Wie erreiche ich Murat Kader?",
+        a: "Am besten erreichen Sie Murat Kader über LinkedIn: linkedin.com/in/mrtkader.",
       },
     ],
     contactTitle: "Kontakt",

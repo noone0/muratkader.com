@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
-import { defaultLocale, locales, siteUrl } from "./[lang]/content";
+import {
+  defaultLocale,
+  lastUpdated,
+  locales,
+  siteUrl,
+} from "./[lang]/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const languages = {
@@ -9,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return locales.map((lang) => ({
     url: `${siteUrl}/${lang}`,
+    lastModified: lastUpdated,
     changeFrequency: "monthly",
     priority: lang === defaultLocale ? 1 : 0.9,
     alternates: { languages },

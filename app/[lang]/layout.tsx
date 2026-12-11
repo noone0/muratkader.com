@@ -46,6 +46,8 @@ export async function generateMetadata({
         ...Object.fromEntries(locales.map((l) => [l, `/${l}`])),
         "x-default": `/${defaultLocale}`,
       },
+      // Machine-readable summary for AI assistants.
+      types: { "text/plain": "/llms.txt" },
     },
     robots: {
       index: true,
@@ -65,6 +67,7 @@ export async function generateMetadata({
         .filter((l) => l !== lang)
         .map((l) => ogLocales[l]),
       images: [
+        { url: "/og.jpg", width: 1200, height: 630, alt: dict.photoAlt },
         {
           url: "/murat-kader.jpg",
           width: 800,
@@ -74,10 +77,10 @@ export async function generateMetadata({
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: dict.metaTitle,
       description: dict.metaDescription,
-      images: ["/murat-kader.jpg"],
+      images: [{ url: "/og.jpg", alt: dict.photoAlt }],
     },
   };
 }
